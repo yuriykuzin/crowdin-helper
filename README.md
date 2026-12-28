@@ -13,6 +13,10 @@ Crowdin and the Crowdin API are the property of Crowdin, LLC.
 
 - [ ] Restore/fix temporary removed specs
 
+## Changes in 3.1.0
+
+- `token` can be omitted in `crowdin-helper.json`: the `CROWDIN_TOKEN` environment variable is used instead. If both are set, `token` from the config file is used
+
 ## Changes in 3.0.0
 
 - Added the ability to check progress for multiple required languages
@@ -57,7 +61,7 @@ Add crowdin-helper.json to the root of your project. Here is an example:
 Some comments on these properties:
 
 - `projectId` - can be seen on a project's home page,
-- `token` - from https://crowdin.com/settings#api-key
+- `token` - from https://crowdin.com/settings#api-key. To keep it out of source control, remove it from the config file and set the `CROWDIN_TOKEN` environment variable
 - `minutesSinceLastMasterMergeToPurgeSafely` - default is 20
 - `disableAutoTranslation` - default is false
 - `masterBranchName` - default is "master"
